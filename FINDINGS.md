@@ -1,0 +1,29 @@
+# Findings: CopilotKit docs, Deep Agents (JavaScript) + Angular
+
+Open doc defects for https://docs.copilotkit.ai/angular/deepagents (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Statuses come from the team QA doc ("DeepAgent Ts(Angular)"); pages it does not list take the source harness's status (QA-RULES §8a), as noted in `assignment.json`.
+
+Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.87.1 (`@copilotkit/core` / `@copilotkit/shared` pinned to 1.87.1 by `frontend/package.json` overrides), `@ag-ui/client` 1.0.2, `@angular/core` 22.3.0 · `deepagents` 1.12.3, `@langchain/langgraph` 1.4.9, `@langchain/openai` 1.5.7, `@copilotkit/sdk-js` 1.67.1, LangGraph dev server (`@langchain/langgraph-cli`), model `openai:gpt-6-luna` · Node 24.19.0, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
+
+## Dev blockers (seen with `ng serve` and normal use of the page)
+
+### [Shared State](https://docs.copilotkit.ai/angular/deepagents/shared-state)
+**#1 Shared State does not work as published (team QA doc: ❌ Issue).**
+- **Doc:** `injectAgentStore` state read/written from the app (`agent.setState({ priority: "high" })`), with the agent expected to see the updated state.
+- **Result:** reported not working by the team QA run on this stack. Details to be confirmed by probe (this harness was built in FAST MODE, no probes).
+
+### [Pausing the Agent for Input](https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/useInterrupt) · [Headless Interrupts](https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/headless)
+**#2 No documented Deep Agents (JavaScript) backend emits an interrupt, so both interrupt UIs stay idle.**
+- **Doc:** a typed `injectInterrupt` controller (useInterrupt) and the `interruptController` on `injectAgentStore("ticketing")` (headless) that resolve or cancel a pending backend interrupt.
+- **Result:** both mount and listen, but the `createDeepAgent` graph the pages point to never raises an AG-UI interrupt, so nothing renders (team QA doc: Pausing ❌; Headless Interrupts from the source harness).
+
+### [Sub-Agents](https://docs.copilotkit.ai/angular/deepagents/multi-agent/subagents)
+**#3 The page gives no runnable code (team QA doc: ❌ No Code).**
+- **Result:** nothing an Angular + Deep Agents reader can run; no demo route.
+
+## Minor notes
+
+- Model: the doc's `openai:gpt-4o` is switched to `openai:gpt-6-luna` (user's instruction) in `backend/agent.ts`; the Advanced Configuration OpenAI snippets also run on gpt-6-luna.
+- Quickstart: the backend step defers the runtime adapter to Copilot Runtime, which shows none for Deep Agents; `frontend/server.ts` binds the graph with `LangGraphAgent` (`@copilotkit/runtime/langgraph`, marked `@deprecated`).
+- Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines; `registerRenderToolCall({ name: "getWeather" })` vs the agent's `get_weather` (team QA doc still ✅).
+- Headless Threads: `select()` only logs the id, as published.
+- Advanced Configuration: the overridable-properties frontend sample is React (`<CopilotKitProvider properties>`) on an Angular page.

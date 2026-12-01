@@ -1,0 +1,59 @@
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "serve:ssr:frontend": "node dist/frontend/server/server.mjs",
+    "gen:sources": "tsx scripts/extract-doc-samples.ts && tsx scripts/generate-sources.ts",
+    "prestart": "npm run gen:sources",
+    "prebuild": "npm run gen:sources",
+    "runtime": "node --env-file=.env --import tsx server.ts",
+    "dev": "concurrently --kill-others --names runtime,angular --prefix-colors magenta,cyan \"npm:runtime\" \"npm:start\""
+  },
+  "private": true,
+  "packageManager": "npm@12.0.1",
+  "dependencies": {
+    "@ag-ui/client": "^1.0.2",
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "@copilotkit/angular": "^0.6.0",
+    "@copilotkit/runtime": "^1.87.1",
+    "express": "^5.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.9.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "concurrently": "^10.0.7",
+    "jsdom": "^28.1.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.1.12",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "rxjs": "$rxjs",
+    "@copilotkit/core": "1.87.1",
+    "@copilotkit/shared": "1.87.1",
+    "@copilotkit/mcp-apps-renderer": "1.87.1"
+  }
+}
