@@ -25,6 +25,13 @@ const angularApp = new AngularNodeAppEngine();
  * (`ssr.entry` in angular.json) and it is what ships in `dist/`, so the button
  * works in both without a second process.
  */
+// ADDED: the Tool Call Rendering doc's registerFrontendTool handler fetches
+// `/api/weather?city=…` but never defines it (FINDINGS.md). Harness stub so the card can complete.
+app.get('/api/weather', (req, res) => {
+  const city = String(req.query['city'] ?? 'Unknown');
+  res.json({ city, temperature: 22, unit: 'C', conditions: 'Partly cloudy', humidity: 55, windSpeed: 12 });
+});
+
 app.get('/api/doc-sync', async (_req, res) => {
   const { readLatestReport, readManifest } = await import(
     './app/lib/doc-sync/store'

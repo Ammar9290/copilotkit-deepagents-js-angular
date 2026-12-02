@@ -24,7 +24,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.87.1 (`@copilotkit/c
 
 - Model: the doc's `openai:gpt-4o` is switched to `openai:gpt-6-luna` (user's instruction) in `backend/agent.ts`; the Advanced Configuration OpenAI snippets also run on gpt-6-luna.
 - Quickstart: the backend step defers the runtime adapter to Copilot Runtime, which shows none for Deep Agents; `frontend/server.ts` binds the graph with `LangGraphAgent` (`@copilotkit/runtime/langgraph`, marked `@deprecated`).
-- Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines; `registerRenderToolCall({ name: "getWeather" })` vs the agent's `get_weather` (team QA doc still ✅).
+- Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines; `registerRenderToolCall({ name: "getWeather" })` vs the agent's `get_weather` (team QA doc still ✅). Minor: harness now serves a stub `/api/weather` (frontend/src/server.ts, ADDED) so the card completes; the doc still never defines it.
 - Headless Threads: `select()` only logs the id, as published.
 - Advanced Configuration: the overridable-properties frontend sample is React (`<CopilotKitProvider properties>`) on an Angular page.
 
