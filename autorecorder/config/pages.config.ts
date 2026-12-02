@@ -7,6 +7,7 @@
 import { definePages } from '../core/types';
 
 export const SKIP_RECORDING: Record<string, string> = {
+  'quickstart': 'Doc page no longer linked from sidebar or any page (reachable: none, 2026-12-02)',
   'multi-agent-subagents': 'The page gives no runnable code (FINDINGS.md #3); no demo route',
   'server-tools': 'BuiltInAgent page, quoted not mounted in this harness (N/A)',
   'mcp-servers': 'BuiltInAgent page, quoted not mounted in this harness (N/A)',

@@ -27,3 +27,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.87.1 (`@copilotkit/c
 - Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines; `registerRenderToolCall({ name: "getWeather" })` vs the agent's `get_weather` (team QA doc still ✅).
 - Headless Threads: `select()` only logs the id, as published.
 - Advanced Configuration: the overridable-properties frontend sample is React (`<CopilotKitProvider properties>`) on an Angular page.
+
+## Doc drift 2026-12-02
+
+- Quickstart is no longer linked from the sidebar or any page (`reachable: none`), dropped from recording.

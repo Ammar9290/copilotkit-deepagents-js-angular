@@ -26,7 +26,7 @@
    "group": null,
    "child": false,
    "docPath": "quickstart",
-   "reachable": "sidebar",
+   "reachable": "none",
    "status": "✅",
    "findings": [],
    "notes": [
