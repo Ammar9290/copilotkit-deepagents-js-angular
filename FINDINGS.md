@@ -20,6 +20,18 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.87.1 (`@copilotkit/c
 **#3 The page gives no runnable code (team QA doc: ❌ No Code).**
 - **Result:** nothing an Angular + Deep Agents reader can run; no demo route.
 
+### [Headless Threads](https://docs.copilotkit.ai/angular/deepagents/headless-threads)
+**#4 injectThreads lists no conversation after a chat on agent "support": only the Ne…**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824924143); previously ✅, set ❌ by the owner.
+
+### [Tool Call Rendering](https://docs.copilotkit.ai/angular/deepagents/generative-ui/tool-rendering)
+**#5 The weather card never reached "complete": getWeather did not render.**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824924143); previously ✅, set ❌ by the owner.
+
+### [Threads Drawer](https://docs.copilotkit.ai/angular/deepagents/prebuilt-components/copilot-threads-drawer)
+**#6 The drawer list did not change after the chat.**
+- **Result:** the CI recording failed on 2026-12-07 (run 47824924143); previously ✅, set ❌ by the owner.
+
 ## Minor notes
 
 - Model: the doc's `openai:gpt-4o` is switched to `openai:gpt-6-luna` (user's instruction) in `backend/agent.ts`; the Advanced Configuration OpenAI snippets also run on gpt-6-luna.
