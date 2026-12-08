@@ -211,6 +211,19 @@ export const NAV: NavGroup[] = [
         statusNote:
           'The frontend tool’s handler fetches /api/weather, which nothing in this stack serves. The render-only variant matches by name, and the DeepAgents graph’s tool is get_weather(location), not getWeather(city), so the card never renders for it.',
       },
+      // ADDED (2026-12-08, owner's request): the React docs page carries an Angular tab; built from that tab
+      // as its own app (frontend-genui/, ng serve :4381, runtime server.ts :8603). The demo route redirects there.
+      {
+        path: '/generative-ui/components',
+        hasDemo: true,
+        title: 'Components and surfaces',
+        docPath: '/deepagents/generative-ui/components',
+        summary:
+          'provideGenerativeUI({ ui: standardUI }) in the root providers: the agent renders standard components (tables, charts, maps) in the chat, on the doc’s own BuiltInAgent + TanStack AI runtime.',
+        status: 'broken',
+        statusNote:
+          'npx tsx server.ts does not start in an Angular app (@tanstack/ai is ESM-only: ERR_PACKAGE_PATH_NOT_EXPORTED), and run as ESM every run fails with “chat() needs a threadId” (FINDINGS.md #7).',
+      },
     ],
   },
   {

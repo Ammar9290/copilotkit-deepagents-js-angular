@@ -104,6 +104,19 @@ class AdvancedConfigurationDemo {
   protected readonly agents = ADVANCED_CONFIGURATION_AGENTS;
 }
 
+// ADDED (harness): Components and surfaces (React docs page, Angular tab). provideGenerativeUI must be in the
+// ROOT providers, so the page is its own app in frontend-genui/ (ng serve :4381, runtime :8603); this demo
+// route only sends the browser there, so this app's root providers stay unchanged for every other page.
+@Component({
+  selector: 'app-genui-components-demo',
+  template: `<p class="p-4">This demo runs in <code>frontend-genui/</code> (:4381).</p>`,
+})
+class GenUiComponentsDemo {
+  constructor() {
+    if (typeof window !== 'undefined') window.location.replace('http://localhost:4381/');
+  }
+}
+
 /** Doc route path → the component its `/demo` route mounts. */
 export const DEMOS: Record<string, Type<unknown>> = {
   '/quickstart': QuickstartChat,
@@ -124,4 +137,5 @@ export const DEMOS: Record<string, Type<unknown>> = {
   '/backend/custom-ag-ui-agent': EchoDemo,
   '/backend/ag-ui': AgUiDemo,
   '/advanced-configuration': AdvancedConfigurationDemo, // ADDED (harness)
+  '/generative-ui/components': GenUiComponentsDemo, // ADDED (harness): redirects to frontend-genui/
 };

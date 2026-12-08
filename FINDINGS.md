@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/deepagents (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Statuses come from the team QA doc ("DeepAgent Ts(Angular)"); pages it does not list take the source harness's status (QA-RULES §8a), as noted in `assignment.json`.
 
-Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.87.1 (`@copilotkit/core` / `@copilotkit/shared` pinned to 1.87.1 by `frontend/package.json` overrides), `@ag-ui/client` 1.0.2, `@angular/core` 22.3.0 · `deepagents` 1.12.3, `@langchain/langgraph` 1.4.9, `@langchain/openai` 1.5.7, `@copilotkit/sdk-js` 1.67.1, LangGraph dev server (`@langchain/langgraph-cli`), model `openai:gpt-6-luna` · Node 24.19.0, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/core` / `@copilotkit/shared` pinned to 1.91.0 by `frontend/package.json` overrides), `@ag-ui/client` 1.0.2, `@angular/core` 22.3.2 · `deepagents` 1.12.3, `@langchain/langgraph` 1.4.9, `@langchain/openai` 1.5.7, `@copilotkit/sdk-js` 1.67.1, LangGraph dev server (`@langchain/langgraph-cli`), model `openai:gpt-6-luna` · Node 24.19.0, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
@@ -31,6 +31,12 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.87.1 (`@copilotkit/c
 ### [Threads Drawer](https://docs.copilotkit.ai/angular/deepagents/prebuilt-components/copilot-threads-drawer)
 **#6 The drawer list did not change after the chat.**
 - **Result:** the CI recording failed on 2026-12-07 (run 47824924143); previously ✅, set ❌ by the owner.
+
+### [Components and surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components)
+**#7 The Angular tab's runtime never answers: `npx tsx server.ts` does not start in an Angular app, and `chat()` needs a threadId.**
+- **Doc:** Angular tab, Step 2 `server.ts` ("Start it with `npx tsx server.ts`"): `factory: ({ input, abortController }) => { const { messages, systemPrompts, tools } = convertInputToTanStackAI(input); return chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts: [...], tools, abortController }); }`
+- **Error:** in an Angular app (its `package.json` has no `"type": "module"`), `npx tsx server.ts` exits at once: `ERR_PACKAGE_PATH_NOT_EXPORTED: No "exports" main defined in node_modules/@tanstack/ai/package.json` (`@tanstack/ai` 1.11.0 is ESM-only). Run as ESM (a harness check only, not kept), every run ends with `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.`
+- **Result:** the chat shows only the user message; no table renders (local probe 2/2, 2026-12-08). Same `threadId` defect as the React tab (deepagents-js/react FINDINGS.md #8).
 
 ## Minor notes
 

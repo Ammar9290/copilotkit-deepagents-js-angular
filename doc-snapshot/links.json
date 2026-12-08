@@ -1,6 +1,6 @@
 {
  "root": "angular/deepagents",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-08",
  "pages": {
   "/angular/deepagents": [
    "/angular/deepagents/backend/copilot-runtime",
@@ -43,6 +43,7 @@
    "/angular/deepagents/backend/copilot-runtime",
    "/angular/deepagents/backend/runtime-endpoints",
    "/angular/deepagents/runtime-server-adapter"
-  ]
+  ],
+  "/deepagents/generative-ui/components": []
  }
 }

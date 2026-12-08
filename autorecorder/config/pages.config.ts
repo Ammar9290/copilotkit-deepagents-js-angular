@@ -298,4 +298,23 @@ export const PAGES = definePages([
     waitAfterPromptMs: 3000,
     timeouts: NORMAL,
   },
+  // ADDED (2026-12-08, owner's request): Components and surfaces, the React docs page's Angular tab, built as its
+  // own app (frontend-genui/, ng serve :4381; the doc's server.ts :8603). The demo route redirects there.
+  // docStorage opens the doc on the Angular tab (the docs site keeps the framework tab in localStorage).
+  {
+    id: 'generative-ui-components',
+    name: "Components and surfaces",
+    videoName: 'ComponentsAndSurfaces',
+    docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components',
+    route: 'generative-ui/components',
+    docStorage: { frontend_framework: 'angular' },
+    ideFile: 'frontend-genui/src/app/app.config.ts',
+    startLine: 1,
+    endLine: 18,
+    extraTabs: [{ filePath: 'frontend-genui/src/app/app.ts', startLine: 1, endLine: 9 }, { filePath: 'frontend-genui/server.ts', startLine: 1, endLine: 38 }],
+    prompt: "Compare the Starter, Team, and Enterprise plans in a table",
+    waitAfterPromptMs: 6000,
+    timeouts: SLOW,
+    expectUi: [{ name: 'table', selector: 'table' }],
+  },
 ]);

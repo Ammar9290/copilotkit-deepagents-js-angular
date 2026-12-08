@@ -21,6 +21,9 @@ const TARGETS = [
   'src/app/features',
   // Written by scripts/extract-doc-samples.ts from doc-snapshot/pages.
   'doc-samples',
+  // ADDED: the Components and surfaces page's own app (keys read "../frontend-genui/...").
+  '../frontend-genui/server.ts',
+  '../frontend-genui/src',
 ];
 
 const EXTENSIONS = ['.ts', '.tsx', '.js', '.html', '.css', '.sh', '.json', '.py', '.txt'];

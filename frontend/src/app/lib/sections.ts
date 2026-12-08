@@ -263,6 +263,39 @@ export const SECTIONS: Record<string, Section> = {
     ],
   },
 
+  // ADDED (2026-12-08, owner's request): React docs page, Angular tab, built in its own app (frontend-genui/).
+  '/generative-ui/components': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381) and send <em>Compare the Starter, Team, and Enterprise plans in a table</em>.<br><strong>Pass:</strong> a table component fills in inside the reply. <strong>Fail:</strong> text only, or the run errors.',
+    panels: [
+      {
+        heading: 'Add the runtime and an agent',
+        body: 'The doc’s <code>server.ts</code>: a <code>BuiltInAgent</code> in TanStack factory mode on <code>gpt-6-luna</code>. Only the port changed (8200 → 8603).',
+        sources: ['../frontend-genui/server.ts'],
+      },
+      {
+        heading: 'Turn on generative UI',
+        body: '<code>provideGenerativeUI({ ui: standardUI })</code> in the root providers, the chat stylesheet, and a <code>&lt;copilot-chat /&gt;</code>. The chart, map and icon providers are the doc’s optional step, given in prose only.',
+        sources: [
+          '../frontend-genui/src/app/app.config.ts',
+          '../frontend-genui/src/styles.css',
+          '../frontend-genui/src/app/app.ts',
+        ],
+      },
+    ],
+    notes: [
+      {
+        title: 'The runtime never answers (FINDINGS.md #7)',
+        tone: 'warn',
+        body: '<code>npx tsx server.ts</code> exits at once with <code>ERR_PACKAGE_PATH_NOT_EXPORTED</code>: <code>@tanstack/ai</code> is ESM-only and an Angular app’s <code>package.json</code> has no <code>"type": "module"</code>. Run as ESM, every run still fails with <code>chat() needs a threadId</code>, because the factory never passes one. Kept as printed.',
+      },
+      {
+        title: 'Its own app',
+        body: 'The doc says <code>provideGenerativeUI</code> must be in the root providers. Putting it in this app’s root would change every other page, so the page runs as a separate Angular app with its own runtime.',
+      },
+    ],
+  },
+
   '/shared-state': {
     tryIt:
       'Open the demo. Click <strong>Mark high priority</strong>, then ask the agent <em>What is the current priority?</em><br><strong>Pass:</strong> the label reads “Priority: high” and the agent answers “high”.',
