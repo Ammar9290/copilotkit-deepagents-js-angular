@@ -20,8 +20,10 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **4380**: frontend (ng serve)
+  - **4381**: ng serve for frontend-genui/ (Components and surfaces page only (React-sidebar page, Angular tab, own app); provideGenerativeUI is root-only)
   - **8600**: Copilot Runtime (frontend/server.ts): /api/copilotkit (Deep Agents graph via LangGraphAgent) and /api/copilotkit-builtin (Advanced Configuration page)
   - **8602**: LangGraph dev server (backend/agent.ts, createDeepAgent graph sample_agent)
+  - **8603**: Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8600); it binds the Deep Agents graph on the LangGraph dev server (8602) with `LangGraphAgent`.
 - Doc ports 8200/2024 are overridden with `PORT` / `DEEPAGENTS_DEPLOYMENT_URL` and `langgraph dev --port`; the app's hardcoded `runtimeUrl` is `CHANGED:` to 8600.
