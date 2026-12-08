@@ -256,3 +256,7 @@ Now tracked for the first time.
 + <copilot-chat agentId="support" />
 + </section>
 ````
+
+## 2026-12-08 (https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode)
+
+- https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode: HIGH code, banner (+3 / -3)

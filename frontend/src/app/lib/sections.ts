@@ -418,7 +418,7 @@ export const SECTIONS: Record<string, Section> = {
 
   '/generative-ui/components/from-a2ui': {
     tryIt:
-      'Open the demo (it opens <code>frontend-genui/</code> on :4381/from-a2ui) and send <em>(open each tab)</em>.',
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/from-a2ui) and send <em>Show the flight from SFO to JFK: the two airports with an arrow between them</em>.',
     panels: [
       {
         heading: 'Adopt from A2UI (Angular tab)',
@@ -429,6 +429,7 @@ export const SECTIONS: Record<string, Section> = {
           '../frontend-genui/src/app/components/from-a2ui/before.config.ts',
           '../frontend-genui/src/app/components/from-a2ui/after.config.ts',
           '../frontend-genui/src/app/components/from-a2ui/runtime-snippets.ts',
+          '../frontend-genui/src/app/components/from-a2ui/renderers.ts',
         ],
       },
     ],

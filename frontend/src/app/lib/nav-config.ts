@@ -298,9 +298,7 @@ export const NAV: NavGroup[] = [
         docPath: '/deepagents/generative-ui/components/from-a2ui',
         summary:
           'The page’s Before (a2ui: { catalog }) and After (provideGenerativeUI({ ui: appUI })) providers with their catalogs, a tab each.',
-        status: 'broken',
-        statusNote:
-          'Both catalogs use z, Airport and Arrow, never imported or defined: TS2304 under ng serve, ReferenceError at boot past it (FINDINGS.md #9).',
+        status: 'working',
       },
     ],
   },

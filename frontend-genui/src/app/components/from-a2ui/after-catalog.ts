@@ -1,7 +1,8 @@
 // https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui — "Convert a custom catalog",
-// Angular tab, "After", verbatim. `z`, `Airport` and `Arrow` are never imported or defined on the page. Each
-// `@ts-expect-error` (ADDED) only lets `ng serve` compile the app so the error shows at runtime, on this route
-// only (as printed, ng serve stops the whole app with TS2304).
+// Angular tab, "After", verbatim apart from the ADDED imports (owner decision 2026-12-08: the page converts the
+// reader's existing catalog, so `Airport` / `Arrow` are the reader's renderers, and `z` is a missing import).
+import { z } from "zod"; // ADDED: the page uses `z` with no import
+import { Airport, Arrow } from "./renderers"; // ADDED: the reader's own renderers, never printed
 import {
   createGenerativeUI,
   standardUI,
@@ -12,13 +13,10 @@ export const appUI = createGenerativeUI({
   extends: [standardUI],
   components: {
     Airport: {
-      // @ts-expect-error -- ADDED: TS2304, `Airport` is never defined on the page
       component: Airport,
       description: "An airport by IATA code, with its city under it.",
-      // @ts-expect-error -- ADDED: TS2304, `z` is never imported on the page
       props: z.object({ code: z.string(), city: z.string() }),
     },
-    // @ts-expect-error -- ADDED: TS2304, `Arrow` is never defined on the page
     Arrow: { component: Arrow, description: "An arrow between two airports." },
   },
 });

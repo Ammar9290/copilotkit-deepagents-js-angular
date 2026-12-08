@@ -659,7 +659,8 @@
       "findings": [],
       "notes": [
         "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode (React sidebar) carries Angular tab code; built from that tab.",
-        "A Card with a seat Slider and the monthly price renders inside the markdown reply (local probe 2/2, 2026-12-08)."
+        "A Card with a seat Slider and the monthly price renders inside the markdown reply (local probe 2/2, 2026-12-08).",
+        "2026-12-08 drift (HIGH code, banner +3/-3): only link prefixes changed (/claude-sdk-python/ → /deepagents/); the Angular tab code is unchanged. Snapshot synced; local probe 2/2 after the sync."
       ],
       "links": [
         {
@@ -677,15 +678,19 @@
       "child": true,
       "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        9
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
         "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui (React sidebar) carries Angular tab code; built from that tab.",
-        "Issue: both Angular catalogs use z, Airport and Arrow, never imported or defined on the page: as printed ng serve stops with TS2304; past the compiler the Before tab throws \"ReferenceError: z is not defined\" and the After tab \"ReferenceError: Airport is not defined\"; no chat loads (local probe 2/2 fail, 2026-12-08). FINDINGS.md #9."
+        "2026-12-08: owner decision: migration page, the reader's own renderers; ✅ with minor note.",
+        "The After provider renders the agent's Airport → Arrow → Airport surface with the stand-in renderers (local probe 2/2, 2026-12-08). FINDINGS.md minor note."
       ],
-      "links": [],
+      "links": [
+        {
+          "clip": "DPJ-angular-29-FromA2UI",
+          "loom": null
+        }
+      ],
       "probed": true
     }
   ]

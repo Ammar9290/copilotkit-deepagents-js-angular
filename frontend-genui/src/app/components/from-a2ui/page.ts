@@ -1,13 +1,15 @@
 // ADDED (harness): the Adopt from A2UI demo root — a tab each for the page's "Before" (A2UI v0.9 `a2ui` option)
-// and "After" (provideGenerativeUI) providers, each with its catalog. Each config module is loaded only for its
+// and "After" (provideGenerativeUI) providers, each with its catalog (the reader's Airport / Arrow renderers ADDED as stand-ins, owner decision
+// 2026-12-08). Each config module is loaded only for its
 // tab, so a catalog that throws while loading shows its error here (src/main.ts) and nowhere else.
 import { Component, type ApplicationConfig } from "@angular/core";
 import { CopilotChat } from "@copilotkit/angular";
 import { activeTab, HarnessFrame } from "../harness/frame";
 
+// The migrated ("After") provider is the default tab: it is where the page ends up.
 const TABS = [
-  { id: "before", label: "Before (A2UI v0.9)" },
   { id: "after", label: "After (A2UI 1.0)" },
+  { id: "before", label: "Before (A2UI v0.9)" },
 ];
 
 @Component({

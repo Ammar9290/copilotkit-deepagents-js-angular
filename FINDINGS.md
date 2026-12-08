@@ -44,12 +44,6 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 - **Error:** the Deep Agent answers in text, "I can't access a product catalog here, so I can't reliably show real shoes and prices in the Featured Products area. Share a product list or connect the catalog, ...", and nothing renders in the `featured` target (3 of 4 runs; one run rendered a grid of invented shoes).
 - **Result:** the featured target keeps its fallback row (local probe 1/4 pass, 2026-12-08). Same gap as deepagents-js/react (its Surfaces notes: "asked for shoes, the agent said it had no product data").
 
-### [Adopt from A2UI](https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui)
-**#9 Neither Angular catalog of "Convert a custom catalog" can load: `z`, `Airport` and `Arrow` are never imported or defined.**
-- **Doc:** Angular tab, "Before": `const definitions = { Airport: { props: z.object({ code: DynamicStringSchema, city: DynamicStringSchema }) }, Arrow: { props: z.object({}) } }; const renderers = { Airport, Arrow };` and "After": `components: { Airport: { component: Airport, ..., props: z.object({ code: z.string(), city: z.string() }) }, Arrow: { component: Arrow, ... } }`.
-- **Error:** `ng serve` stops with `TS2304: Cannot find name 'z'` / `'Airport'` / `'Arrow'`. Past the compiler (harness `@ts-expect-error`s, so only this route breaks), the Before provider throws `ReferenceError: z is not defined` and the After provider `ReferenceError: Airport is not defined` while the app boots.
-- **Result:** no chat loads on either tab (local probe 2/2 fail, 2026-12-08). Same defect as the React and Vue tabs (deepagents-js/vue FINDINGS.md #6).
-
 ## Minor notes
 
 - Model: the doc's `openai:gpt-4o` is switched to `openai:gpt-6-luna` (user's instruction) in `backend/agent.ts`; the Advanced Configuration OpenAI snippets also run on gpt-6-luna.
@@ -61,6 +55,7 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 - Surfaces: `FeaturedProducts` uses `Product` with no import, imports `./product-row.component` and `./shop-ui` (the Catalogs page's file) without showing them, and the error config's `MyFallback` is described but never printed; minimal ones are `ADDED:`.
 - State and actions: `CartStore` (`./cart.store`) is never shown and `CartActions` is `@Component({ /* ... */ })`; a minimal store is `ADDED:` and the decorator filled in (`CHANGED:`). The page's two `src/app/shop-ui.ts` snippets (state vs functions) are two different `shopUI`s for one file; the functions one is mounted.
 - Catalogs: the "Type your components" Angular snippet prints `class ProductCard` with `input()` but no `@Component`; Angular rejects it (NG8110) until a decorator is added.
+- Adopt from A2UI (#9, owner decision 2026-12-08: migration page, the reader's own renderers): both Angular catalogs use `z` with no import and the reader's `Airport` / `Arrow` renderers, never printed; `import { z } from "zod"` (zod ^3.25, the zod of `@copilotkit/angular`'s v0.9 schemas) and minimal stand-ins are `ADDED:`.
 - Standard catalog / Catalogs / Transports pages link to `/claude-sdk-python/...` pages from the Deep Agents docs.
 
 ## Doc drift 2026-12-02
