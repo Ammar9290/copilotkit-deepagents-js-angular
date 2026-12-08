@@ -296,6 +296,144 @@ export const SECTIONS: Record<string, Section> = {
     ],
   },
 
+  // ADDED (2026-12-08, owner's request): Components and surfaces sub-pages, each its own root in frontend-genui/.
+  '/generative-ui/components/surfaces': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/surfaces) and send <em>Show me three cheap running shoes in the featured products area</em>.',
+    panels: [
+      {
+        heading: 'Surfaces (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/surfaces/featured-products.component.ts',
+          '../frontend-genui/src/app/components/surfaces/app.config.ts',
+          '../frontend-genui/src/app/components/surfaces/page.ts',
+          '../frontend-genui/src/app/components/surfaces/snippets.ts',
+          '../frontend-genui/src/app/components/surfaces/shop-ui.ts',
+          '../frontend-genui/src/app/components/surfaces/product-row.component.ts',
+          '../frontend-genui/src/app/components/surfaces/product.ts',
+          '../frontend-genui/src/app/components/surfaces/my-fallback.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/catalogs': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/catalogs) and send <em>Show me three running shoes as product cards in a grid</em>.',
+    panels: [
+      {
+        heading: 'Catalogs (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/catalogs/shop-ui.ts',
+          '../frontend-genui/src/app/components/catalogs/app.config.ts',
+          '../frontend-genui/src/app/components/catalogs/snippets.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/standard-catalog': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/standard-catalog) and send <em>Make up three SaaS plans (Starter, Team, Enterprise) and compare them in a table</em>.',
+    panels: [
+      {
+        heading: 'Standard catalog (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/standard-catalog/app.config.ts',
+          '../frontend-genui/src/app/components/standard-catalog/omit.ts',
+          '../frontend-genui/src/app/components/standard-catalog/overrides.ts',
+          '../frontend-genui/src/app/components/standard-catalog/snippets.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/state-and-actions': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/state-and-actions) and send <em>Show a product card for the Trail Runner shoe, product id tr-1</em>.',
+    panels: [
+      {
+        heading: 'State and actions (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/state-and-actions/shop-ui.ts',
+          '../frontend-genui/src/app/components/state-and-actions/product-card.component.ts',
+          '../frontend-genui/src/app/components/state-and-actions/cart-actions.component.ts',
+          '../frontend-genui/src/app/components/state-and-actions/shop-ui.state.ts',
+          '../frontend-genui/src/app/components/state-and-actions/snippets.ts',
+          '../frontend-genui/src/app/components/state-and-actions/cart.store.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/theming': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/theming) and send <em>Show a card with a title, a short paragraph and a primary button</em>.',
+    panels: [
+      {
+        heading: 'Theming (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/theming/app.config.ts',
+          '../frontend-genui/src/app/components/theming/themes.ts',
+          '../frontend-genui/src/app/components/theming/theme.ts',
+          '../frontend-genui/src/app/components/theming/page.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/transports': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/transports) and send <em>Make up three SaaS plans (Starter, Team, Enterprise) and compare them in a table</em>.',
+    panels: [
+      {
+        heading: 'Transports (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/transports/app.config.ts',
+          '../frontend-genui/src/app/components/transports/runtime-snippet.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/markdown-mode': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/markdown-mode) and send <em>Give me a plan estimate I can play with: a seat slider and the monthly price</em>.',
+    panels: [
+      {
+        heading: 'Markdown mode (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/markdown-mode/app.config.ts',
+        ],
+      },
+    ],
+  },
+
+  '/generative-ui/components/from-a2ui': {
+    tryIt:
+      'Open the demo (it opens <code>frontend-genui/</code> on :4381/from-a2ui) and send <em>(open each tab)</em>.',
+    panels: [
+      {
+        heading: 'Adopt from A2UI (Angular tab)',
+        body: 'The page’s Angular snippets, verbatim; <code>ADDED:</code> / <code>CHANGED:</code> lines mark the wiring. Runtime: this repo’s own (:8600, Deep Agent), as the React harness does.',
+        sources: [
+          '../frontend-genui/src/app/components/from-a2ui/before-catalog.ts',
+          '../frontend-genui/src/app/components/from-a2ui/after-catalog.ts',
+          '../frontend-genui/src/app/components/from-a2ui/before.config.ts',
+          '../frontend-genui/src/app/components/from-a2ui/after.config.ts',
+          '../frontend-genui/src/app/components/from-a2ui/runtime-snippets.ts',
+        ],
+      },
+    ],
+  },
+
   '/shared-state': {
     tryIt:
       'Open the demo. Click <strong>Mark high priority</strong>, then ask the agent <em>What is the current priority?</em><br><strong>Pass:</strong> the label reads “Priority: high” and the agent answers “high”.',

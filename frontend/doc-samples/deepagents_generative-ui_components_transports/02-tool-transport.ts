@@ -1,0 +1,1 @@
+provideGenerativeUI({ ui: standardUI }),

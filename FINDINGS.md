@@ -38,6 +38,18 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 - **Error:** in an Angular app (its `package.json` has no `"type": "module"`), `npx tsx server.ts` exits at once: `ERR_PACKAGE_PATH_NOT_EXPORTED: No "exports" main defined in node_modules/@tanstack/ai/package.json` (`@tanstack/ai` 1.11.0 is ESM-only). Run as ESM (a harness check only, not kept), every run ends with `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.`
 - **Result:** the chat shows only the user message; no table renders (local probe 2/2, 2026-12-08). Same `threadId` defect as the React tab (deepagents-js/react FINDINGS.md #8).
 
+### [Surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces)
+**#8 The page's own request, "show me cheap running shoes", renders nothing: the agent has no products to put in the target.**
+- **Doc:** Angular tab, `FeaturedProducts` (`<copilot-generative-ui-surface id="featured" [ui]="shopUI" ... [components]="['ProductGrid', 'ProductCard']">`) with the Catalogs page's `shopUI`, whose ProductCard reads `description: "One product. Copy every value from a product of a tool result."`; then "Now "show me cheap running shoes" swaps the row". No page gives the agent a product tool or product data.
+- **Error:** the Deep Agent answers in text, "I can't access a product catalog here, so I can't reliably show real shoes and prices in the Featured Products area. Share a product list or connect the catalog, ...", and nothing renders in the `featured` target (3 of 4 runs; one run rendered a grid of invented shoes).
+- **Result:** the featured target keeps its fallback row (local probe 1/4 pass, 2026-12-08). Same gap as deepagents-js/react (its Surfaces notes: "asked for shoes, the agent said it had no product data").
+
+### [Adopt from A2UI](https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui)
+**#9 Neither Angular catalog of "Convert a custom catalog" can load: `z`, `Airport` and `Arrow` are never imported or defined.**
+- **Doc:** Angular tab, "Before": `const definitions = { Airport: { props: z.object({ code: DynamicStringSchema, city: DynamicStringSchema }) }, Arrow: { props: z.object({}) } }; const renderers = { Airport, Arrow };` and "After": `components: { Airport: { component: Airport, ..., props: z.object({ code: z.string(), city: z.string() }) }, Arrow: { component: Arrow, ... } }`.
+- **Error:** `ng serve` stops with `TS2304: Cannot find name 'z'` / `'Airport'` / `'Arrow'`. Past the compiler (harness `@ts-expect-error`s, so only this route breaks), the Before provider throws `ReferenceError: z is not defined` and the After provider `ReferenceError: Airport is not defined` while the app boots.
+- **Result:** no chat loads on either tab (local probe 2/2 fail, 2026-12-08). Same defect as the React and Vue tabs (deepagents-js/vue FINDINGS.md #6).
+
 ## Minor notes
 
 - Model: the doc's `openai:gpt-4o` is switched to `openai:gpt-6-luna` (user's instruction) in `backend/agent.ts`; the Advanced Configuration OpenAI snippets also run on gpt-6-luna.
@@ -45,6 +57,11 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 - Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines; `registerRenderToolCall({ name: "getWeather" })` vs the agent's `get_weather` (team QA doc still ✅). Minor: harness now serves a stub `/api/weather` (frontend/src/server.ts, ADDED) so the card completes; the doc still never defines it.
 - Headless Threads: `select()` only logs the id, as published.
 - Advanced Configuration: the overridable-properties frontend sample is React (`<CopilotKitProvider properties>`) on an Angular page.
+- Components and surfaces sub-pages (Angular tab), fragments: the Catalogs, Standard catalog, Theming, Transports and Markdown mode snippets print bare `providers: [...]` arrays or `provideGenerativeUI(...)` lines with no imports; wrapped in an `ApplicationConfig` (`ADDED:`), and `runtimeUrl: "/api/copilotkit"` is `CHANGED:` to this repo's runtime on :8600.
+- Surfaces: `FeaturedProducts` uses `Product` with no import, imports `./product-row.component` and `./shop-ui` (the Catalogs page's file) without showing them, and the error config's `MyFallback` is described but never printed; minimal ones are `ADDED:`.
+- State and actions: `CartStore` (`./cart.store`) is never shown and `CartActions` is `@Component({ /* ... */ })`; a minimal store is `ADDED:` and the decorator filled in (`CHANGED:`). The page's two `src/app/shop-ui.ts` snippets (state vs functions) are two different `shopUI`s for one file; the functions one is mounted.
+- Catalogs: the "Type your components" Angular snippet prints `class ProductCard` with `input()` but no `@Component`; Angular rejects it (NG8110) until a decorator is added.
+- Standard catalog / Catalogs / Transports pages link to `/claude-sdk-python/...` pages from the Deep Agents docs.
 
 ## Doc drift 2026-12-02
 

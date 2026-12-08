@@ -11,6 +11,8 @@ import {
   runAgentReadonlyAction,
   runCssAction,
   runFrontendToolsAction,
+  runGenUiAction,
+  runGenUiStateAction,
   runHeadlessThreadsAction,
   runHeadlessUiAction,
   runHitlPageAction,
@@ -39,6 +41,15 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'human-in-the-loop': runHitlPageAction,
   'use-interrupt': runInterruptAction,
   'headless-interrupts': runInterruptAction,
+  // ADDED (2026-12-08): Components and surfaces sub-pages: wait for the generated surface itself.
+  'genui-surfaces': runGenUiAction,
+  'genui-catalogs': runGenUiAction,
+  'genui-standard-catalog': runGenUiAction,
+  'genui-state-and-actions': runGenUiStateAction,
+  'genui-theming': runGenUiAction,
+  'genui-transports': runGenUiAction,
+  'genui-markdown-mode': runGenUiAction,
+  'genui-from-a2ui': runGenUiAction,
 };
 
 

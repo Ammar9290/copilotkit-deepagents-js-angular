@@ -117,6 +117,23 @@ class GenUiComponentsDemo {
   }
 }
 
+// ADDED (harness, 2026-12-08): the Components and surfaces sub-pages (React docs pages, Angular tab code). Each
+// puts its own provideGenerativeUI in the ROOT providers, so each is its own root in frontend-genui/ (:4381,
+// path /<sub>, see frontend-genui/src/app/components/sub-pages.ts); its demo route only sends the browser there.
+function genUiSubPageDemo(sub: string): Type<unknown> {
+  @Component({
+    selector: 'app-genui-sub-page-demo',
+    template: `<p class="p-4">This demo runs in <code>frontend-genui/</code> (:4381/{{ sub }}).</p>`,
+  })
+  class GenUiSubPageDemo {
+    protected readonly sub = sub;
+    constructor() {
+      if (typeof window !== 'undefined') window.location.replace(`http://localhost:4381/${sub}`);
+    }
+  }
+  return GenUiSubPageDemo;
+}
+
 /** Doc route path → the component its `/demo` route mounts. */
 export const DEMOS: Record<string, Type<unknown>> = {
   '/quickstart': QuickstartChat,
@@ -138,4 +155,12 @@ export const DEMOS: Record<string, Type<unknown>> = {
   '/backend/ag-ui': AgUiDemo,
   '/advanced-configuration': AdvancedConfigurationDemo, // ADDED (harness)
   '/generative-ui/components': GenUiComponentsDemo, // ADDED (harness): redirects to frontend-genui/
+  '/generative-ui/components/surfaces': genUiSubPageDemo('surfaces'), // ADDED (harness): redirects to frontend-genui/surfaces
+  '/generative-ui/components/catalogs': genUiSubPageDemo('catalogs'), // ADDED (harness): redirects to frontend-genui/catalogs
+  '/generative-ui/components/standard-catalog': genUiSubPageDemo('standard-catalog'), // ADDED (harness): redirects to frontend-genui/standard-catalog
+  '/generative-ui/components/state-and-actions': genUiSubPageDemo('state-and-actions'), // ADDED (harness): redirects to frontend-genui/state-and-actions
+  '/generative-ui/components/theming': genUiSubPageDemo('theming'), // ADDED (harness): redirects to frontend-genui/theming
+  '/generative-ui/components/transports': genUiSubPageDemo('transports'), // ADDED (harness): redirects to frontend-genui/transports
+  '/generative-ui/components/markdown-mode': genUiSubPageDemo('markdown-mode'), // ADDED (harness): redirects to frontend-genui/markdown-mode
+  '/generative-ui/components/from-a2ui': genUiSubPageDemo('from-a2ui'), // ADDED (harness): redirects to frontend-genui/from-a2ui
 };

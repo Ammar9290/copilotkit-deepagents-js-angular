@@ -2,7 +2,7 @@
   "name": "frontend-genui",
   "version": "0.0.0",
   "private": true,
-  "//": "ADDED: own Angular app for the Components and surfaces page only (React docs page, Angular tab). Its provideGenerativeUI must sit in the ROOT providers, so it is isolated here to leave every other page's root unchanged. Deps = Angular scaffold + the doc's install lines (Step 1, and chart.js maplibre-gl lucide for charts/maps/icons). typescript ~6.0 as in the Angular scaffold: Angular 22's compiler fails to start on TypeScript 7.",
+  "//": "ADDED: own Angular app for the Components and surfaces page only (React docs page, Angular tab). Its provideGenerativeUI must sit in the ROOT providers, so it is isolated here to leave every other page's root unchanged. Deps = Angular scaffold + the doc's install lines (Step 1, and chart.js maplibre-gl lucide for charts/maps/icons). typescript ~6.0 as in the Angular scaffold: Angular 22's compiler fails to start on TypeScript 7. ADDED (2026-12-08): zod, which the Components and surfaces sub-pages import (Catalogs: import { z } from \"zod\") without an install line.",
   "scripts": {
     "start": "ng serve --port 4381",
     "build": "ng build",
@@ -24,7 +24,8 @@
     "lucide": "^0.525.0",
     "maplibre-gl": "^5.24.1",
     "rxjs": "~7.8.0",
-    "tslib": "^2.9.1"
+    "tslib": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",

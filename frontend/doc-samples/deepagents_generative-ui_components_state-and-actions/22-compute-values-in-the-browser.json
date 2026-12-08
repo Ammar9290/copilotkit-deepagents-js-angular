@@ -1,0 +1,8 @@
+{
+  "@call": "calc",
+  "args": {
+    "expression": "seats * 29 * (annual ? 0.8 : 1)",
+    "seats": { "@path": "/seats" },
+    "annual": { "@path": "/annual" }
+  }
+}

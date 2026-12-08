@@ -517,6 +517,176 @@
       ],
       "links": [],
       "probed": true
+    },
+    {
+      "id": "genui-surfaces",
+      "label": "Surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        8
+      ],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces (React sidebar) carries Angular tab code; built from that tab.",
+        "Issue: asked the page's own \"show me cheap running shoes\" for the featured area, the Deep Agent answers it has no product catalog and renders nothing in 3 of 4 runs: the catalog's ProductCard says to copy values \"from a product of a tool result\", and no page gives the agent a product tool or data (local probe 1/4 pass, 2026-12-08). FINDINGS.md #8."
+      ],
+      "links": [],
+      "probed": true
+    },
+    {
+      "id": "genui-catalogs",
+      "label": "Catalogs",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs (React sidebar) carries Angular tab code; built from that tab.",
+        "A ProductGrid of ProductCards renders in the chat (local probe 2/2, 2026-12-08)."
+      ],
+      "links": [
+        {
+          "clip": "DPJ-angular-23-Catalogs",
+          "loom": null
+        }
+      ],
+      "probed": true
+    },
+    {
+      "id": "genui-standard-catalog",
+      "label": "Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog (React sidebar) carries Angular tab code; built from that tab.",
+        "A standard Table renders in the chat (local probe 2/2, 2026-12-08). Prompt as in the vue harness: the Deep Agent asks for plan details on React's wording."
+      ],
+      "links": [
+        {
+          "clip": "DPJ-angular-24-StandardCatalog",
+          "loom": null
+        }
+      ],
+      "probed": true
+    },
+    {
+      "id": "genui-state-and-actions",
+      "label": "State and actions",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions (React sidebar) carries Angular tab code; built from that tab.",
+        "A ProductCard with Add to cart renders; the click runs the registerGenerativeUIFunction handler and the cart store updates (local probe 2/2, 2026-12-08). CartStore is the reader's own store (ADDED, minor note)."
+      ],
+      "links": [
+        {
+          "clip": "DPJ-angular-25-StateAndActions",
+          "loom": null
+        }
+      ],
+      "probed": true
+    },
+    {
+      "id": "genui-theming",
+      "label": "Theming",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/theming (React sidebar) carries Angular tab code; built from that tab.",
+        "A Card with an amber (theme accent) Button renders (local probe 2/2, 2026-12-08)."
+      ],
+      "links": [
+        {
+          "clip": "DPJ-angular-26-Theming",
+          "loom": null
+        }
+      ],
+      "probed": true
+    },
+    {
+      "id": "genui-transports",
+      "label": "Transports",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/transports (React sidebar) carries Angular tab code; built from that tab.",
+        "Tool transport: a standard Table renders (local probe 3/4 then 2/2, 2026-12-08; the one miss was a single run, not repeated)."
+      ],
+      "links": [
+        {
+          "clip": "DPJ-angular-27-Transports",
+          "loom": null
+        }
+      ],
+      "probed": true
+    },
+    {
+      "id": "genui-markdown-mode",
+      "label": "Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode (React sidebar) carries Angular tab code; built from that tab.",
+        "A Card with a seat Slider and the monthly price renders inside the markdown reply (local probe 2/2, 2026-12-08)."
+      ],
+      "links": [
+        {
+          "clip": "DPJ-angular-28-MarkdownMode",
+          "loom": null
+        }
+      ],
+      "probed": true
+    },
+    {
+      "id": "genui-from-a2ui",
+      "label": "Adopt from A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        9
+      ],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui (React sidebar) carries Angular tab code; built from that tab.",
+        "Issue: both Angular catalogs use z, Airport and Arrow, never imported or defined on the page: as printed ng serve stops with TS2304; past the compiler the Before tab throws \"ReferenceError: z is not defined\" and the After tab \"ReferenceError: Airport is not defined\"; no chat loads (local probe 2/2 fail, 2026-12-08). FINDINGS.md #9."
+      ],
+      "links": [],
+      "probed": true
     }
   ]
 }

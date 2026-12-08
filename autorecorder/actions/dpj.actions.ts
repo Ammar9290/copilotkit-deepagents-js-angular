@@ -10,6 +10,7 @@ import { type ActionContext, type PageActionHandler } from '../core/types';
 import { sendPrompt, waitForAgentResponseCompletion } from '../core/actions';
 import { sleep } from '../core/overlays/cursor';
 import { glideClick, glideTo } from '../core/glide-click';
+import { waitForUiOrRunEnd } from '../core/run-watch';
 import { attachImage } from './attach-image';
 
 async function settle(page: Page, msgCount: number, ctx: ActionContext, quietMs = 3000): Promise<void> {
@@ -344,4 +345,45 @@ export const runSubagentsPageAction: PageActionHandler = async (page, config, _r
   const n = await page.locator('app-subagents-chat article.delegation').count();
   if (got && n < 3) ctx.warn(`Only ${n} delegation(s) logged (expected research, writing, critique).`);
   finish(ctx, got ? undefined : 'No delegation was logged: the supervisor never ran a sub-agent.');
+};
+
+// ---------------------------------------------------------------------------------------------
+// Components and surfaces sub-pages (2026-12-08, React docs pages, Angular tab; frontend-genui/:4381/<sub>)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * A Components and surfaces sub-page: the agent's answer is a generated surface, often with no assistant
+ * text. Angular's `copilot-generative-ui-surface-view` is `display: contents` (a zero-size box), so the core's
+ * reply detector never counts it; this waits for the page's own expected UI (its first `expectUi` selector),
+ * or the run ending with nothing new, then rests on it. No UI → the take fails with the agent's reply.
+ */
+export const runGenUiAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const sinceT = Date.now();
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  const selector = config.expectUi?.[0]?.selector;
+  if (!selector) {
+    await settle(page, msgCount, ctx);
+    return;
+  }
+  const ui = page.locator(selector).last();
+  const r = await waitForUiOrRunEnd(page, ui, { timeoutMs: ctx.timeouts.replyStartMs, sinceT });
+  if (!r.ui) {
+    const reply = await lastReply(page);
+    return finish(ctx, `${config.expectUi![0]!.name} never rendered (${r.ended ? `run ended: ${r.ended.kind}${r.ended.message ? ` ${r.ended.message}` : ''}` : 'timeout'}). Reply: "${reply.slice(0, 200)}"`);
+  }
+  await sleep(4000); // the surface streams in one component at a time
+  await glideTo(page, ui, 2500);
+};
+
+/** State and actions: the card renders, then its "Add to cart" runs CartActions' handler and the cart updates. */
+export const runGenUiStateAction: PageActionHandler = async (page, config, root, ctx) => {
+  await runGenUiAction(page, config, root, ctx);
+  const button = page.locator('app-product-card button:has-text("Add to cart")').last();
+  if (!(await button.isVisible().catch(() => false))) return finish(ctx, 'The product card shows no "Add to cart" button.');
+  await glideClick(page, button).catch(async () => button.click({ force: true }));
+  await sleep(2000);
+  const alert = ((await page.locator('app-product-card [role="alert"]').last().innerText().catch(() => '')) || '').trim();
+  const cart = ((await page.locator('[data-testid="cart"]').innerText().catch(() => '')) || '').trim();
+  await glideTo(page, page.locator('[data-testid="cart"]'), 2000);
+  if (alert || /empty/i.test(cart)) finish(ctx, `Add to cart did not add: cart "${cart}", alert "${alert}".`);
 };

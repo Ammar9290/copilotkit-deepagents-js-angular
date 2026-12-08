@@ -1,0 +1,13 @@
+<!-- https://docs.copilotkit.ai/deepagents/generative-ui/components/theming — "Dark mode", Angular tab
+     (src/index.html), verbatim. Not mounted: src/index.html is shared with the main page; the "dark mode" tab
+     sets the `dark` class itself (the page's `<html class="dark">`). -->
+<head>
+  <script>
+    (() => {
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => document.documentElement.classList.toggle("dark", media.matches);
+      apply();
+      media.addEventListener("change", apply);
+    })();
+  </script>
+</head>

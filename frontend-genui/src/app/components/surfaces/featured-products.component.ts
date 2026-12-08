@@ -1,0 +1,26 @@
+// https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces — "Add a page target", Angular tab
+// (src/app/featured-products.component.ts), verbatim apart from the ADDED import of `Product`.
+import { Component, input } from "@angular/core";
+import { CopilotGenerativeUISurface } from "@copilotkit/angular/generative-ui";
+import { ProductRow } from "./product-row.component";
+import { shopUI } from "./shop-ui";
+import type { Product } from "./product"; // ADDED: the page uses Product with no import (TS2304 under ng serve)
+
+@Component({
+  selector: "app-featured-products",
+  imports: [CopilotGenerativeUISurface, ProductRow],
+  template: `
+    <copilot-generative-ui-surface
+      id="featured"
+      [ui]="shopUI"
+      description="The Featured Products row of the home page. When the customer asks to see products here, show them as a ProductGrid with one ProductCard for each product. When they ask for the featured products again, delete this surface."
+      [components]="['ProductGrid', 'ProductCard']"
+    >
+      <app-product-row [products]="products()" />
+    </copilot-generative-ui-surface>
+  `,
+})
+export class FeaturedProducts {
+  readonly products = input.required<Product[]>();
+  protected readonly shopUI = shopUI;
+}

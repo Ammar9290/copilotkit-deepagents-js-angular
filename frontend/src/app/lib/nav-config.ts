@@ -224,6 +224,84 @@ export const NAV: NavGroup[] = [
         statusNote:
           'npx tsx server.ts does not start in an Angular app (@tanstack/ai is ESM-only: ERR_PACKAGE_PATH_NOT_EXPORTED), and run as ESM every run fails with “chat() needs a threadId” (FINDINGS.md #7).',
       },
+      // ADDED (2026-12-08, owner's request): the Components and surfaces sub-pages (React docs pages, Angular tab),
+      // each its own root in frontend-genui/ (:4381/<sub>) on this repo's runtime + Deep Agent (:8600).
+      {
+        path: '/generative-ui/components/surfaces',
+        hasDemo: true,
+        title: 'Surfaces',
+        docPath: '/deepagents/generative-ui/components/surfaces',
+        summary:
+          'The FeaturedProducts page target (<copilot-generative-ui-surface id="featured">, ProductGrid/ProductCard only) and a sidebar-notes target beside the chat, under the page’s errorFallback config.',
+        status: 'broken',
+        statusNote:
+          'Asked for cheap running shoes, the agent says it has no product catalog and renders nothing in the target (3 of 4 runs): no page gives it product data (FINDINGS.md #8).',
+      },
+      {
+        path: '/generative-ui/components/catalogs',
+        hasDemo: true,
+        title: 'Catalogs',
+        docPath: '/deepagents/generative-ui/components/catalogs',
+        summary:
+          'The page’s acme/shop@1 catalog (ProductGrid with a children slot, ProductCard) in provideGenerativeUI.',
+        status: 'working',
+      },
+      {
+        path: '/generative-ui/components/standard-catalog',
+        hasDemo: true,
+        title: 'Standard catalog',
+        docPath: '/deepagents/generative-ui/components/standard-catalog',
+        summary:
+          'standardUI as it is, the omit copy (no Map/Video/HtmlView), and the overrides copy (MyCard for Card), a tab each.',
+        status: 'working',
+      },
+      {
+        path: '/generative-ui/components/state-and-actions',
+        hasDemo: true,
+        title: 'State and actions',
+        docPath: '/deepagents/generative-ui/components/state-and-actions',
+        summary:
+          'The functions catalog (addToCart + ProductCard onAddToCart) with CartActions’ registerGenerativeUIFunction handler.',
+        status: 'working',
+      },
+      {
+        path: '/generative-ui/components/theming',
+        hasDemo: true,
+        title: 'Theming',
+        docPath: '/deepagents/generative-ui/components/theming',
+        summary:
+          'standardUI with the page’s theme, its dark-mode theme, its mapStyle theme and its .a2ui-surface CSS rule, a tab each.',
+        status: 'working',
+      },
+      {
+        path: '/generative-ui/components/transports',
+        hasDemo: true,
+        title: 'Transports',
+        docPath: '/deepagents/generative-ui/components/transports',
+        summary:
+          'provideGenerativeUI with the tool transport, the markdown transport, and agentIds: ["shop"], a tab each.',
+        status: 'working',
+      },
+      {
+        path: '/generative-ui/components/markdown-mode',
+        hasDemo: true,
+        title: 'Markdown mode',
+        docPath: '/deepagents/generative-ui/components/markdown-mode',
+        summary:
+          'provideGenerativeUI({ ui: standardUI, transport: "markdown" }) and its sendContext: false variant, a tab each.',
+        status: 'working',
+      },
+      {
+        path: '/generative-ui/components/from-a2ui',
+        hasDemo: true,
+        title: 'Adopt from A2UI',
+        docPath: '/deepagents/generative-ui/components/from-a2ui',
+        summary:
+          'The page’s Before (a2ui: { catalog }) and After (provideGenerativeUI({ ui: appUI })) providers with their catalogs, a tab each.',
+        status: 'broken',
+        statusNote:
+          'Both catalogs use z, Airport and Arrow, never imported or defined: TS2304 under ng serve, ReferenceError at boot past it (FINDINGS.md #9).',
+      },
     ],
   },
   {
