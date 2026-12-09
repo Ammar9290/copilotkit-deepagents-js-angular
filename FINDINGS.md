@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/deepagents (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings. Statuses come from the team QA doc ("DeepAgent Ts(Angular)"); pages it does not list take the source harness's status (QA-RULES §8a), as noted in `assignment.json`.
 
-Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/core` / `@copilotkit/shared` pinned to 1.91.0 by `frontend/package.json` overrides), `@ag-ui/client` 1.0.2, `@angular/core` 22.3.2 · `deepagents` 1.12.3, `@langchain/langgraph` 1.4.9, `@langchain/openai` 1.5.7, `@copilotkit/sdk-js` 1.67.1, LangGraph dev server (`@langchain/langgraph-cli`), model `openai:gpt-6-luna` · Node 24.19.0, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.92.0 (`@copilotkit/core` / `@copilotkit/shared` pinned to 1.92.0 by `frontend/package.json` overrides), `@ag-ui/client` 1.0.2, `@angular/core` 22.3.2 · `deepagents` 1.12.3, `@langchain/langgraph` 1.4.9, `@langchain/openai` 1.5.7, `@copilotkit/sdk-js` 1.67.1, LangGraph dev server (`@langchain/langgraph-cli`), model `openai:gpt-6-luna` · Node 24.19.0, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
